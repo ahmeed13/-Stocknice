@@ -71,7 +71,7 @@
                     <table id="productsTable" class="w-full text-right border-collapse">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-100 text-slate-600 font-bold text-sm">
-                                <th class="p-4">كود المادة</th><th class="p-4">اسم المادة</th><th class="p-4">التصنيف</th><th class="p-4" id="tblH1">مخزن 1</th><th class="p-4" id="tblH2">مخزن البيت</th><th class="p-4" id="tblH3">مخزن 3</th><th class="p-4 bg-slate-100 text-slate-800">إجمالي الرصيد</th><th class="p-4">الوحدة</th><th class="p-4">الصلاحية وتتبع الأيام</th><th class="p-4 text-center">العمليات</th>
+                                <th class="p-4">كود المادة</th><th class="p-4">اسم المادة</th><th class="p-4">التصنيف</th><th class="p-4" id="tblH1">مخزن 1</th><th class="p-4" id="tblH2">مخزن 2</th><th class="p-4" id="tblH3">مخزن 3</th><th class="p-4 bg-slate-100 text-slate-800">إجمالي الرصيد</th><th class="p-4">الوحدة</th><th class="p-4">الصلاحية وتتبع الأيام</th><th class="p-4 text-center">العمليات</th>
                             </tr>
                         </thead>
                         <tbody id="productsTableBody" class="divide-y divide-slate-50 font-semibold text-slate-700 text-sm"></tbody>
@@ -140,17 +140,21 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-blue-100 flex justify-between items-center">
                         <div><p class="text-slate-500 font-bold text-xs">إجمالي الكميات الواردة (شراء)</p><h4 id="calcTotalPurchases" class="text-2xl font-extrabold text-blue-600 mt-1">0</h4></div>
                         <div class="text-2xl bg-blue-50 p-3 rounded-xl">📥</div>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 flex justify-between items-center">
-                        <div><p class="text-slate-500 font-bold text-xs">إجمالي الكميات الصادرة (بيع/صرف)</p><h4 id="calcTotalSales" class="text-2xl font-extrabold text-emerald-600 mt-1">0</h4></div>
+                        <div><p class="text-slate-500 font-bold text-xs">إجمالي الكميات الصادرة (مبيعات)</p><h4 id="calcTotalSales" class="text-2xl font-extrabold text-emerald-600 mt-1">0</h4></div>
                         <div class="text-2xl bg-emerald-50 p-3 rounded-xl">📤</div>
                     </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 flex justify-between items-center">
+                        <div><p class="text-slate-500 font-bold text-xs">إجمالي المناقلات (بين المخازن)</p><h4 id="calcTotalTransfers" class="text-2xl font-extrabold text-purple-600 mt-1">0</h4></div>
+                        <div class="text-2xl bg-purple-50 p-3 rounded-xl">🔄</div>
+                    </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-rose-100 flex justify-between items-center">
-                        <div><p class="text-slate-500 font-bold text-xs">إجمالي الهدر والإتلاف (تالف)</p><h4 id="calcTotalDamaged" class="text-2xl font-extrabold text-rose-600 mt-1">0</h4></div>
+                        <div><p class="text-slate-500 font-bold text-xs">إجمالي الهدر (تالف)</p><h4 id="calcTotalDamaged" class="text-2xl font-extrabold text-rose-600 mt-1">0</h4></div>
                         <div class="text-2xl bg-rose-50 p-3 rounded-xl">❌</div>
                     </div>
                 </div>
@@ -174,18 +178,29 @@
             </div>
 
             <div id="reports" class="tab-content">
-                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 mb-6 flex justify-between items-center flex-wrap gap-4">
-                    <div class="flex gap-3 items-center flex-1">
-                        <h3 class="text-lg font-bold text-slate-700">سجل الحركات التاريخية العام</h3>
-                        <select id="filterTxType" onchange="renderTransactionsTable()" class="p-3 border border-slate-200 rounded-xl outline-none focus:border-blue-500 font-semibold text-sm text-slate-700 bg-slate-50 min-w-[150px] mr-4">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="flex flex-wrap gap-3 items-center flex-1">
+                        <h3 class="text-lg font-bold text-slate-700 ml-2">سجل الحركات العام</h3>
+                        
+                        <select id="filterTxType" onchange="renderTransactionsTable()" class="p-2.5 border border-slate-200 rounded-xl outline-none focus:border-blue-500 font-semibold text-sm text-slate-700 bg-slate-50 min-w-[140px]">
                             <option value="">📁 جميع الحركات</option>
                             <option value="شراء وتوريد">📥 شراء وتوريد</option>
                             <option value="بيع وصرف">📤 بيع وصرف</option>
                             <option value="مناقلة مخزنية">🔄 مناقلة مخزنية</option>
                             <option value="إتلاف مواد">❌ إتلاف مواد</option>
                         </select>
+
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-bold text-slate-500">من:</label>
+                            <input type="date" id="reportStartDate" onchange="renderTransactionsTable()" class="p-2 border border-slate-200 rounded-xl font-semibold text-sm">
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-bold text-slate-500">إلى:</label>
+                            <input type="date" id="reportEndDate" onchange="renderTransactionsTable()" class="p-2 border border-slate-200 rounded-xl font-semibold text-sm">
+                        </div>
                     </div>
-                    <button onclick="exportTableToCSV('transactionsTable', 'تقرير_الحركات_المخزنية_العام.csv')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl transition-all shadow-sm text-sm">📥 تصدير إكسل</button>
+                    <button onclick="exportTableToCSV('transactionsTable', 'تقرير_الحركات_المخزنية_العام.csv')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl transition-all shadow-sm text-sm whitespace-nowrap">📥 تصدير التقرير</button>
                 </div>
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <table id="transactionsTable" class="w-full text-right border-collapse">
@@ -255,18 +270,24 @@
     </div>
 
     <script>
-        // ضع رابط الـ API الخاص بـ Google Apps Script الخاص بك هنا حتماً
+        // ضع رابط الـ API الخاص بـ Google Apps Script الخاص بك هنا 
         const API_URL = "https://script.google.com/macros/s/AKfycbzJJp0BDol2LBBiys1AsLtMhAJbJDSUdr9lDh6r4wCZ7b-YO1-eV-VERhhPD05A8kdW/exec";
         
         let SYSTEM_STATE = { products: [], transactions: [], settings: {} };
 
-        // تهيئة التواريخ الافتراضية لشاشة التتبع (أول الشهر الحالي إلى اليوم)
+        // تهيئة التواريخ الافتراضية
         function initTrackingDates() {
             const today = new Date();
             const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
             
-            if(document.getElementById('trackStartDate')) document.getElementById('trackStartDate').value = firstDay.toISOString().split('T')[0];
-            if(document.getElementById('trackEndDate')) document.getElementById('trackEndDate').value = today.toISOString().split('T')[0];
+            const firstDayStr = firstDay.toISOString().split('T')[0];
+            const todayStr = today.toISOString().split('T')[0];
+
+            if(document.getElementById('trackStartDate')) document.getElementById('trackStartDate').value = firstDayStr;
+            if(document.getElementById('trackEndDate')) document.getElementById('trackEndDate').value = todayStr;
+
+            if(document.getElementById('reportStartDate')) document.getElementById('reportStartDate').value = firstDayStr;
+            if(document.getElementById('reportEndDate')) document.getElementById('reportEndDate').value = todayStr;
         }
 
         document.addEventListener('click', function(e) {
@@ -290,7 +311,7 @@
                 return await response.json();
             } catch (error) {
                 console.error(error);
-                return { success: false, message: "فشل الاتصال، يرجى تحديث النشر كإصدار جديد." };
+                return { success: false, message: "فشل الاتصال، يرجى التحقق من الشبكة أو رابط السيرفر." };
             }
         }
 
@@ -337,10 +358,11 @@
             const s = SYSTEM_STATE.settings;
             if(!s) return;
             if(document.getElementById('tblH1')) document.getElementById('tblH1').innerText = s.store1_name || "مخزن 1";
-            if(document.getElementById('tblH2')) document.getElementById('tblH2').innerText = s.store2_name || "مخزن البيت"; 
+            if(document.getElementById('tblH2')) document.getElementById('tblH2').innerText = s.store2_name || "مخزن 2"; 
             if(document.getElementById('tblH3')) document.getElementById('tblH3').innerText = s.store3_name || "مخزن 3";
+            
             if(document.getElementById('set_store1')) document.getElementById('set_store1').value = s.store1_name || "مخزن 1";
-            if(document.getElementById('set_store2')) document.getElementById('set_store2').value = s.store2_name || "مخزن البيت"; 
+            if(document.getElementById('set_store2')) document.getElementById('set_store2').value = s.store2_name || "مخزن 2"; 
             if(document.getElementById('set_store3')) document.getElementById('set_store3').value = s.store3_name || "مخزن 3";
             if(document.getElementById('set_low_stock')) document.getElementById('set_low_stock').value = s.low_stock_limit || 5;
             if(document.getElementById('set_expiry')) document.getElementById('set_expiry').value = s.expiry_alert_days || 30;
@@ -441,7 +463,7 @@
                     const totalQtyDisplay = isLow 
                         ? `<span class="bg-rose-100 text-rose-700 px-2 py-1 rounded-lg font-bold border border-rose-300 inline-flex items-center gap-1">⚠️ ${totalQty}</span>` 
                         : `<span class="text-emerald-700 font-bold">${totalQty}</span>`;
-                    const unitDisplay = (p.unit && p.unit !== 'undefined' && p.unit.trim() !== '') ? p.unit : 'غير مححدد';
+                    const unitDisplay = (p.unit && p.unit !== 'undefined' && p.unit.trim() !== '') ? p.unit : 'غير محدد';
                     const expiryDisplay = `<span>${p.expiry || '-'}</span>${daysLeftText}`;
                     const safeId = p.id.replace(/'/g, "\\'");
                     
@@ -498,7 +520,6 @@
             filterTxProducts(inputId, listId, inputId === 'trackProductSearch' ? 'trackProductId' : 'txProduct', inputId === 'trackProductSearch');
         }
 
-        // التصفية والفرز الذكي بناءً على أولوية وبداية الأحرف
         function filterTxProducts(inputId, listId, hiddenId, isTracking = false) {
             const list = document.getElementById(listId);
             if(!list) return;
@@ -510,7 +531,6 @@
             if (searchTxt === '') {
                 matchedProducts = [...SYSTEM_STATE.products];
             } else {
-                // الفرز الذكي: إعطاء الأولوية للمواد التي يبدأ اسمها بالحروف المكتوبة أولاً، ثم التي تحتوي عليها
                 const startsWithSearch = SYSTEM_STATE.products.filter(p => p.name.toLowerCase().startsWith(searchTxt) || p.id.toLowerCase().startsWith(searchTxt));
                 const containsSearch = SYSTEM_STATE.products.filter(p => !p.name.toLowerCase().startsWith(searchTxt) && !p.id.toLowerCase().startsWith(searchTxt) && (p.name.toLowerCase().includes(searchTxt) || p.id.toLowerCase().includes(searchTxt)));
                 matchedProducts = [...startsWithSearch, ...containsSearch];
@@ -544,7 +564,6 @@
             }
         }
 
-        // دالة التتبع الفردي والتحليلي المتقدمة لحساب البيع والشراء خلال فترة محددة للمادة
         function renderMaterialTracking() {
             const body = document.getElementById('materialTrackingBody');
             if(!body) return;
@@ -563,25 +582,24 @@
 
             let totalPurchases = 0;
             let totalSales = 0;
+            let totalTransfers = 0;
             let totalDamaged = 0;
             let count = 0;
 
             body.innerHTML = '';
 
             if(SYSTEM_STATE.transactions) {
-                // ترتيب تنازلي (من الأحدث للأقدم)
                 [...SYSTEM_STATE.transactions].reverse().forEach(t => {
                     if(t.productId.toString() === targetId.toString()) {
-                        // التحقق من نطاق التاريخ المختار
                         let tDate = new Date(t.date);
                         if(startDate && tDate < startDate) return;
                         if(endDate && tDate > endDate) return;
 
                         count++;
-                        // تجميع ديناميكي للكميات حسب نوع الحركة المسجل بالسيرفر
                         if(t.type === "شراء وتوريد") totalPurchases += t.qty;
                         else if(t.type === "بيع وصرف") totalSales += t.qty;
                         else if(t.type === "إتلاف مواد") totalDamaged += t.qty;
+                        else if(t.type === "مناقلة مخزنية" || t.type.includes("مناقلة")) totalTransfers += t.qty;
 
                         body.innerHTML += `<tr class="hover:bg-slate-50 border-b border-slate-100">
                             <td class="p-4 text-slate-500">${t.date}</td>
@@ -594,9 +612,9 @@
                 });
             }
 
-            // تحديث العدادات الفردية بالشاشة
             document.getElementById('calcTotalPurchases').innerText = totalPurchases;
             document.getElementById('calcTotalSales').innerText = totalSales;
+            document.getElementById('calcTotalTransfers').innerText = totalTransfers;
             document.getElementById('calcTotalDamaged').innerText = totalDamaged;
 
             if(count === 0) {
@@ -608,14 +626,40 @@
             const body = document.getElementById('txTableBody');
             if(!body) return; 
             const filterType = document.getElementById('filterTxType') ? document.getElementById('filterTxType').value : "";
+            
+            const startStr = document.getElementById('reportStartDate') ? document.getElementById('reportStartDate').value : "";
+            const endStr = document.getElementById('reportEndDate') ? document.getElementById('reportEndDate').value : "";
+            
+            const startDate = startStr ? new Date(startStr + "T00:00:00") : null;
+            const endDate = endStr ? new Date(endStr + "T23:59:59") : null;
+
             body.innerHTML = '';
             
             if(SYSTEM_STATE.transactions) {
+                let count = 0;
                 [...SYSTEM_STATE.transactions].reverse().forEach(t => {
-                    if(filterType === "" || t.type === filterType) {
-                        body.innerHTML += `<tr class="hover:bg-slate-50 border-b border-slate-100"><td class="p-4 text-slate-500">${t.date}</td><td class="p-4 font-bold">${t.productName}</td><td class="p-4 text-xs font-bold text-indigo-600">${t.location}</td><td class="p-4"><span class="text-slate-700 font-bold">${t.type}</span></td><td class="p-4 font-extrabold text-slate-900">${t.qty}</td><td class="p-4 text-slate-500 text-xs">${t.notes || '-'}</td></tr>`;
+                    let tDate = new Date(t.date);
+                    let datePass = true;
+                    
+                    if(startDate && tDate < startDate) datePass = false;
+                    if(endDate && tDate > endDate) datePass = false;
+
+                    if((filterType === "" || t.type === filterType) && datePass) {
+                        count++;
+                        body.innerHTML += `<tr class="hover:bg-slate-50 border-b border-slate-100">
+                            <td class="p-4 text-slate-500">${t.date}</td>
+                            <td class="p-4 font-bold">${t.productName}</td>
+                            <td class="p-4 text-xs font-bold text-indigo-600">${t.location}</td>
+                            <td class="p-4"><span class="text-slate-700 font-bold">${t.type}</span></td>
+                            <td class="p-4 font-extrabold text-slate-900">${t.qty}</td>
+                            <td class="p-4 text-slate-500 text-xs">${t.notes || '-'}</td>
+                        </tr>`;
                     }
                 });
+                
+                if (count === 0) {
+                    body.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-400 font-bold">لا يوجد حركات مطابقة للفلاتر والتواريخ المحددة.</td></tr>`;
+                }
             }
         }
 
@@ -633,13 +677,13 @@
             const filterStore = document.getElementById('filterStore');
             if(filterStore) {
                 const currStore = filterStore.value;
-                filterStore.innerHTML = `<option value="">🏢 جميع المخازن</option><option value="store1">${s.store1_name || 'مخزن 1'}</option><option value="store2">${s.store2_name || 'مخزن البيت'}</option><option value="store3">${s.store3_name || 'مخزن 3'}</option>`;
+                filterStore.innerHTML = `<option value="">🏢 جميع المخازن</option><option value="store1">${s.store1_name || 'مخزن 1'}</option><option value="store2">${s.store2_name || 'مخزن 2'}</option><option value="store3">${s.store3_name || 'مخزن 3'}</option>`;
                 filterStore.value = currStore;
             }
             
             const src = document.getElementById('txSource');
             const dest = document.getElementById('txDest');
-            const htmlArr = `<option value="store1">${s.store1_name || 'مخزن 1'}</option><option value="store2">${s.store2_name || 'مخزن البيت'}</option><option value="store3">${s.store3_name || 'مخزن 3'}</option>`;
+            const htmlArr = `<option value="store1">${s.store1_name || 'مخزن 1'}</option><option value="store2">${s.store2_name || 'مخزن 2'}</option><option value="store3">${s.store3_name || 'مخزن 3'}</option>`;
             if(src) src.innerHTML = htmlArr; 
             if(dest) dest.innerHTML = htmlArr;
             
